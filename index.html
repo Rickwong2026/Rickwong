@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>王師傅網絡工程 — 私人住宅網絡工程自助報價估算器</title>
+  <style>
+    :root {
+      --bg: #f3f6fa;
+      --card: #ffffff;
+      --text: #182230;
+      --muted: #5b687a;
+      --primary: #0f52ba;
+      --primary-dark: #0a3a84;
+      --primary-soft: #eef4ff;
+      --pill-bg: #e6effc;
+      --pill-text: #0b3d91;
+      --accent: #0d9488;
+      --accent-soft: #ecfdf5;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+      --warn-text: #92400e;
+      --whatsapp: #16a34a;
+      --whatsapp-dark: #15803d;
+      --border: #dce3ec;
+      --radius: 16px;
+      --shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 0 115px 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang HK", "Noto Sans HK", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0b2d5c 0%, #0f52ba 65%, #1d70b8 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 22px 20px;
+      box-shadow: 0 10px 28px rgba(15, 82, 186, 0.22);
+      margin-bottom: 16px;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .hero h1 {
+      margin: 0 0 6px 0;
+      font-size: 22px;
+      line-height: 1.3;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .step-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+
+    .opt-tag {
+      font-weight: 500;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    select,
+    input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 14.5px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    select:focus,
+    input[type="text"]:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 82, 186, 0.12);
+    }
+
+    .cat-group {
+      margin-bottom: 18px;
+    }
+
+    .cat-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .cat-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+      padding: 9px 13px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+
+    .item-card {
+      border: 1px solid #e5eaf2;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #ffffff;
+    }
+
+    .item-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .item-title-wrap {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .item-name {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.38;
+      margin-bottom: 7px;
+    }
+
+    .price-pill {
+      display: inline-block;
+      background: var(--pill-bg);
+      color: var(--pill-text);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      line-height: 1.35;
+      margin-bottom: 8px;
+    }
+
+    .item-desc {
+      font-size: 13.5px;
+      color: #475569;
+      line-height: 1.55;
+    }
+
+    .item-hint {
+      font-size: 12.5px;
+      color: #b45309;
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      padding-top: 2px;
+    }
+
+    .stepper button {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stepper button:hover:not(:disabled) {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .stepper button:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .stepper .qty {
+      min-width: 24px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .toggle-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 12px;
+      background: #fafcff;
+    }
+
+    .toggle-box.locked {
+      background: #f8fafc;
+      opacity: 0.78;
+    }
+
+    .toggle-box input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      flex-shrink: 0;
+      accent-color: var(--primary);
+    }
+
+    .toggle-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .toggle-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .warn-box {
+      background: var(--warn-bg);
+      border: 1px solid #fcd34d;
+      border-left: 4px solid var(--warn-border);
+      color: var(--warn-text);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13px;
+    }
+
+    .warn-box ul {
+      margin: 6px 0 0 0;
+      padding-left: 18px;
+    }
+
+    .warn-box li {
+      margin-bottom: 4px;
+    }
+
+    .contract-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 14px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+
+    @media (max-width: 640px) {
+      .contract-meta {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .contract-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .contract-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    .contract-table th {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 700;
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .contract-table th:first-child,
+    .contract-table td:first-child {
+      width: 54px;
+      text-align: center;
+    }
+
+    .contract-table th:last-child,
+    .contract-table td:last-child {
+      text-align: right;
+      white-space: nowrap;
+      font-weight: 700;
+    }
+
+    .contract-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: top;
+    }
+
+    .contract-table tr.discount-row td {
+      color: var(--whatsapp-dark);
+      font-weight: 600;
+    }
+
+    .contract-table tr.total-row td {
+      background: #f8fafc;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      border-top: 2px solid var(--border);
+      border-bottom: none;
+    }
+
+    .deposit-note {
+      margin-top: 10px;
+      font-size: 13px;
+      background: var(--accent-soft);
+      padding: 8px 12px;
+      border-radius: 8px;
+      color: #065f46;
+      font-weight: 600;
+    }
+
+    .btn-wa {
+      width: 100%;
+      margin-top: 14px;
+      background: var(--whatsapp);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(22, 163, 74, 0.25);
+    }
+
+    .btn-wa:hover {
+      background: var(--whatsapp-dark);
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin: 18px 0 8px 0;
+      line-height: 1.6;
+    }
+
+    .bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px;
+      z-index: 50;
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    .bottom-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .bottom-meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .bottom-total-val {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      line-height: 1.2;
+    }
+
+    .bottom-btn {
+      background: var(--whatsapp);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 18px;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
+    }
+
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 100;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast"></div>
+
+  <div class="container">
+    <header class="hero">
+      <div class="hero-top">
+        <span class="badge">王師傅私人住宅網絡工程</span>
+        <span class="badge">WhatsApp 預約：6392 8881</span>
+      </div>
+      <h1>王師傅網絡工程 — 私人住宅網絡工程自助報價估算器</h1>
+      <p>點選地區及工程數量即可即時估算預算，並一鍵傳送完整報價明細至 WhatsApp 預約安排。</p>
+    </header>
+
+    <!-- 第 1 步：地區及資料 -->
+    <section class="card">
+      <div class="step-header">
+        <span class="step-num">1</span>
+        <div>
+          <h2 class="step-title">地區及基本資料</h2>
+          <div class="step-sub">馬鞍山區享街坊優惠減 HK$200；屋苑地址及寬頻網絡商均可自由選填</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="district">所在地區</label>
+          <select id="district" onchange="recalculate()">
+            <option value="mos">馬鞍山區（街坊優惠 -$200）</option>
+            <option value="nt_east">沙田 / 大圍 / 火炭 / 大埔 / 將軍澳</option>
+            <option value="kl_hk_nt">九龍 / 港島 / 新界一般地區</option>
+            <option value="remote_walkup">偏遠地區 / 無電梯唐樓 / 村屋（+$300）</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="isp">現有寬頻網絡商 <span class="opt-tag">（選填，可填可不填）</span></label>
+          <input type="text" id="isp" placeholder="例如：Netvigator、HKBN、CMHK、HGC 或留空" oninput="recalculate()" />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="unitType">單位類型</label>
+          <select id="unitType" onchange="recalculate()">
+            <option value="私人屋苑 / 居屋">私人屋苑 / 居屋</option>
+            <option value="公屋">公屋</option>
+            <option value="唐樓 / 村屋 / 獨立屋">唐樓 / 村屋 / 獨立屋</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="address">屋苑／大廈名稱及詳細地址 <span class="opt-tag">（選填）</span></label>
+          <input type="text" id="address" placeholder="例如：迎海 / 錦駿苑 / 沙角邨 或留空" oninput="recalculate()" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 第 2 步：選擇工程項目及數量 -->
+    <section class="card">
+      <div class="step-header">
+        <span class="step-num">2</span>
+        <div>
+          <h2 class="step-title">選擇工程項目及數量</h2>
+          <div class="step-sub">所有項目預設為 0，按「+」或「-」調整數量，系統會自動計算階梯優惠與上限</div>
+        </div>
+      </div>
+
+      <!-- 一、上網檢查及維修故障檢測 -->
+      <div class="cat-group">
+        <div class="cat-title">一、上網檢查及維修故障檢測</div>
+        <div class="item-card">
+          <div class="item-top">
+            <div class="item-title-wrap">
+              <div class="item-name">上網檢查及維修故障檢查費</div>
+              <div class="price-pill">HK$600 / 次（如需額外材料另計）</div>
+              <div class="item-desc">上門檢查寬頻／Wi-Fi 斷線、速度異常或設備故障。如需更換配件或額外材料，將按師傅現場實際材料另行計算。</div>
+            </div>
+            <div class="stepper">
+              <button type="button" onclick="changeQty('network_check', -1)">-</button>
+              <span class="qty" id="qty-network_check">0</span>
+              <button type="button" onclick="changeQty('network_check', 1)">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 二、光纖及入牆喉管工程 -->
+      <div class="cat-group">
+        <div class="cat-title">二、光纖及入牆喉管工程</div>
+
+        <div class="item-card">
+          <div class="item-top">
+            <div class="item-title-wrap">
+              <div class="item-name">光纖入屋尋喉及預拉引線</div>
+              <div class="price-pill">HK$1,500 / 宗（失敗仍收 HK$600 出車費）</div>
+              <div class="item-desc">檢查暗喉及預先穿入引線方便寬頻光纖入屋。若上門尋喉及預拉引線時因暗喉阻塞或單位喉管結構等原因未能成功，仍須收取 HK$600 基本出車費。</div>
+            </div>
+            <div class="stepper">
+              <button type="button" onclick="changeQty('fiber_pull', -1)">-</button>
+              <span class="qty" id="qty-fiber_pull">0</span>
+              <button type="button" onclick="changeQty('fiber_pull', 1)">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-top">
+            <div class="item-title-wrap">
+              <div class="item-name">室內光纖移位（需現場視察再決定，移位費用 HK$1,000）</div>
+              <div class="price-pill">HK$1,000 / 宗（未能成功仍收 HK$600 出車費）</div>
+              <div class="item-desc">室內光纖移位需要現場視察再決定，移位費用 HK$1,000（受限於現有光纖長度及喉管狀況）。如因現場環境或喉管阻塞未能成功移位，仍須收取 HK$600 基本出車費。</div>
+            </div>
+            <div class="stepper">
+              <button type="button" onclick="changeQty('fiber_move', -1)">-</button>
+              <span class="qty" id="qty-fiber_move">0</span>
+              <button type="button" onclick="changeQty('fiber_move', 1)">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 三、網絡拉線及升級 -->
+      <div class="cat-group">
+        <div class="cat-title">三、網絡拉線及升級</div>
+
+        <div class="item-card">
+          <div class="item-top">
+            <div class="item-title-wrap">
+              <div class="item-name">Cat 6 入牆暗喉拉線</div>
+              <div class="price-pill">首點 HK$1,000 ｜ 第 2 點起 HK$700 / 點</div>
+              <div class="item-desc">經現有入牆暗喉穿線至目標位置，按到達點數計算。</div>
+            </div>
+            <div class="stepper">
+              <button type="button" onclick="changeQty('cat6_concealed', -1)">-</button>
+              <span class="qty" id="qty-cat6_concealed">0</span>
+              <button type="button" onclick="changeQty('cat6_concealed', 1)">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-top">
+            <div class="item-title-wrap">
+              <div class="item-name">Cat 6 室內明線鋪設</div>
+              <div class="price-pill">首點 HK$800 ｜ 第 2 點起 HK$600 / 點</div>
+              <div class="item-desc">沿牆邊或踢腳線鋪設 Cat 6 網線至目標位置。</div>
+            </div>
+            <div class="stepper">
+              <button type="button" onclick="changeQty('cat6_exposed', -1)">-</button>
+              <span class="qty" id="qty-cat6_exposed">0</span>
+              <button type="button" onclick="changeQty('cat6_exposed', 1)">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-top">
+            <div class="item-title-wrap">
+              <div class="item-name">舊電話線改裝網絡線</div>
+              <div class="price-pill">HK$1,000 / 點（無法抽換時只要原有線路正常可改裝面板）</div>
+              <div class="item-desc">利用原有電話線暗喉改穿網絡線；即使舊有電話線在無法改動（抽換新線）的情況下，只要原有線路正常，亦可直接改裝為網絡面板及水晶頭供上網／Wi-Fi 使用（注意：不可改動／抽換的原有線路維持原線規格，不可以升級做 Cat 6 或 Cat 6A）。</div>
+            </div>
+            <div class="stepper">
+              <button type="button" onclick="changeQty('phone_convert', -1)">-</button>
+              <span class="qty" id="qty-phone_convert">0</span>
+              <button type="button" onclick="changeQty('phone_convert', 1)">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-top">
+            <div class="item-title-wrap">
+              <div class="item-name">升級 Cat 6A 頂級萬兆線材（必須獨立空喉）</div>
+              <div class="price-pill">+HK$200 / 點（必須獨立喉管 ｜ 以現場環境為準）</div>
+              <div class="item-desc">配合 2500M / 10G 超高速寬頻，抗干擾能力更強（按新拉線點數計算；不可改動／抽換的舊電話線不可以升級做 Cat 6 或 Cat 6A）。附加條件：必須為獨立喉管，且喉管內沒有其他線材，並須以現場實際環境為準（因 Cat 6A 線身較粗，非獨立空喉或喉管彎位過急無法施工）。</div>
+              <div class="item-hint" id="cat6a-limit-hint">請先選擇上方可新拉線點數（暗喉／明線）才可加購 Cat 6A 升級（上限：0 點）</div>
+            </div>
+            <div class="stepper">
+              <button type="button" id="btn-dec-cat6a" onclick="changeQty('cat6a_upgrade', -1)">-</button>
+              <span class="qty" id="qty-cat6a_upgrade">0</span>
+              <button type="button" id="btn-inc-cat6a" onclick="changeQty('cat6a_upgrade', 1)">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 四、面板製作及路由器 / Mesh Wi-Fi 設定 -->
+      <div class="cat-group">
+        <div class="cat-title">四、面板製作及路由器 / Mesh Wi-Fi 設定</div>
+
+        <div class="item-card">
+          <div class="item-top">
+            <div class="item-title-wrap">
+              <div class="item-name">網絡面板 / RJ45 水晶頭製作及測試</div>
+              <div class="price-pill">首個 HK$600 ｜ 第 2 個起 HK$200 / 個</div>
+              <div class="item-desc">專業打製入牆 Cat 6 面板或水晶頭，並以專業測線儀逐芯測試通斷及速度。</div>
+            </div>
+            <div class="stepper">
+              <button type="button" onclick="changeQty('rj45_faceplate', -1)">-</button>
+              <span class="qty" id="qty-rj45_faceplate">0</span>
+              <button type="button" onclick="changeQty('rj45_faceplate', 1)">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-top">
+            <div class="item-title-wrap">
+              <div class="item-name">路由器 / Mesh Wi-Fi 設定及全屋測速優化</div>
+              <div class="price-pill">首部 HK$600 ｜ 第 2 部起 HK$100 / 部</div>
+              <div class="item-desc">設定 PPPoE / DHCP、無縫漫遊 Mesh 組網、頻道防干擾調校及全屋測速。</div>
+              <div class="item-hint" id="wifi-sync-hint"></div>
+            </div>
+            <div class="stepper">
+              <button type="button" id="btn-dec-wifi" onclick="changeQty('wifi_setup', -1)">-</button>
+              <span class="qty" id="qty-wifi_setup">0</span>
+              <button type="button" id="btn-inc-wifi" onclick="changeQty('wifi_setup', 1)">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-top">
+            <div class="item-title-wrap">
+              <div class="item-name">委託王師傅代購 Router 路由器／Mesh Wi-Fi 設備</div>
+              <div class="price-pill">代購服務費 HK$300 / 次（須同步設定 Wi-Fi 及設備費另計）</div>
+              <div class="item-desc">委託代購 Router 必須與「路由器 / Mesh Wi-Fi 設定及全屋測速優化」同步進行（首部設定費 HK$600 另計）；代購服務費為 HK$300，Wi-Fi 設備本身實報實銷，客人須自費並於代購前預先付清全數設備價錢。</div>
+            </div>
+            <div class="stepper">
+              <button type="button" onclick="changeQty('buy_router', -1)">-</button>
+              <span class="qty" id="qty-buy_router">0</span>
+              <button type="button" onclick="changeQty('buy_router', 1)">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第 3 步：出車費及重要條款 -->
+    <section class="card">
+      <div class="step-header">
+        <span class="step-num">3</span>
+        <div>
+          <h2 class="step-title">出車安排及施工條款</h2>
+          <div class="step-sub">基本出車費 HK$600；確認進行安裝工程可減 HK$300（實收 HK$300）</div>
+        </div>
+      </div>
+
+      <div id="dispatch-box" class="toggle-box">
+        <input type="checkbox" id="standalone_dispatch" onchange="recalculate()" />
+        <div>
+          <div class="toggle-label" id="dispatch-label">單獨安排基本出車費（HK$600）</div>
+          <div class="toggle-sub" id="dispatch-sub">如同時選購安裝工程，系統會自動按優惠價 HK$300 計算；如只做「上網檢查費」則已包含在檢查費內，無需重複勾選。</div>
+        </div>
+      </div>
+
+      <div class="warn-box">
+        <strong>重要施工及收費聲明：</strong>
+        <ul>
+          <li>基本出車費為 <strong>HK$600</strong>；凡確認進行安裝工程可扣減 <strong>HK$300</strong>。若工程因環境、喉管阻塞或結構原因未能成功完成，基本出車費最少仍收 <strong>HK$600</strong>。</li>
+          <li><strong>光纖入屋尋喉及預拉引線</strong>／<strong>室內光纖移位</strong>：如因暗喉阻塞、單位結構或環境限制未能成功，仍須收取 <strong>HK$600</strong> 基本出車費。</li>
+          <li><strong>舊電話線改裝網絡線</strong>：即使舊有電話線在無法改動（抽換新線）的情況下，只要原有線路正常，亦可直接改裝為網絡線及面板／水晶頭供上網或 Wi-Fi 使用；但<strong>不可改動的原有線路維持原線規格，不可以升級做 Cat 6 或 Cat 6A</strong>。</li>
+          <li><strong>升級 Cat 6A</strong>：必須為獨立喉管且喉管內沒有其他線材，並須以現場實際環境為準（不可改動的線材不可升級做 Cat 6 或 Cat 6A）。</li>
+          <li><strong>上網檢查及維修故障檢查費</strong>：如需更換配件或額外材料，將按師傅現場實際材料另行計算。</li>
+          <li><strong>代購 Router 與同步 Wi-Fi 設定</strong>：委託代購 Router 必須與「路由器 / Mesh Wi-Fi 設定及全屋測速優化」同步進行（設定費另計）；代購服務費為 <strong>HK$300</strong>，Wi-Fi 設備本身實報實銷，客人須自費並於代購前預先付清全數設備價錢。</li>
+          <li>確認安裝工程需先支付 <strong>50% 訂金</strong>安排留期。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 第 4 步：預算總覽及 WhatsApp 預約 -->
+    <section class="card" id="summary-card">
+      <div class="step-header">
+        <span class="step-num">4</span>
+        <div>
+          <h2 class="step-title">初步預算明細（工程報價確認單）</h2>
+          <div class="step-sub">僅供初步參考，最終報價以現場視察及實際施工為準</div>
+        </div>
+      </div>
+
+      <div class="contract-meta" id="contract-meta"></div>
+
+      <div class="contract-table-wrap">
+        <table class="contract-table">
+          <thead>
+            <tr>
+              <th>項次</th>
+              <th>工程項目及規格說明</th>
+              <th>預算金額</th>
+            </tr>
+          </thead>
+          <tbody id="summary-lines">
+            <tr>
+              <td>—</td>
+              <td>尚未選擇任何工程或檢查項目</td>
+              <td>HK$0</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div id="deposit-info" class="deposit-note" style="display:none;"></div>
+
+      <button type="button" class="btn-wa" onclick="sendWhatsApp()">
+        💬 WhatsApp 預約王師傅（6392 8881）
+      </button>
+    </section>
+
+    <footer class="footer-note">
+      王師傅網絡工程版權所有，未經授權不得修改或作其他商業用途；除維修師傅外，不得作其他 AI 應用用途。
+    </footer>
+  </div>
+
+  <div class="bottom-bar">
+    <div class="bottom-inner">
+      <div>
+        <div class="bottom-meta" id="bar-count">已選 0 項工程・預算總額</div>
+        <div class="bottom-total-val" id="bar-total">HK$0</div>
+      </div>
+      <button type="button" class="bottom-btn" onclick="sendWhatsApp()">
+        💬 WhatsApp 預約王師傅
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const state = {
+      network_check: 0,
+      fiber_pull: 0,
+      fiber_move: 0,
+      cat6_concealed: 0,
+      cat6_exposed: 0,
+      phone_convert: 0,
+      cat6a_upgrade: 0,
+      rj45_faceplate: 0,
+      wifi_setup: 0,
+      buy_router: 0
+    };
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        el.style.display = "none";
+      }, 2800);
+    }
+
+    function getUpgradeableCablePointsTotal() {
+      return state.cat6_concealed + state.cat6_exposed;
+    }
+
+    function getInstallWorkCount() {
+      return (
+        state.fiber_pull +
+        state.fiber_move +
+        state.cat6_concealed +
+        state.cat6_exposed +
+        state.phone_convert +
+        state.cat6a_upgrade +
+        state.rj45_faceplate +
+        state.wifi_setup +
+        state.buy_router
+      );
+    }
+
+    function calcTiered(qty, firstPrice, nextPrice) {
+      if (qty <= 0) return 0;
+      if (qty === 1) return firstPrice;
+      return firstPrice + (qty - 1) * nextPrice;
+    }
+
+    function changeQty(key, delta) {
+      if (key === "cat6a_upgrade") {
+        const maxPoints = getUpgradeableCablePointsTotal();
+        const nextVal = state.cat6a_upgrade + delta;
+        if (nextVal < 0) return;
+        if (nextVal > maxPoints) {
+          if (maxPoints === 0 && state.phone_convert > 0) {
+            showToast("不可改動的舊電話線不可以升級做 Cat 6 或 Cat 6A");
+          } else if (maxPoints === 0) {
+            showToast("請先選擇 Cat 6 暗喉或明線拉線點數再升級 Cat 6A");
+          } else {
+            showToast("Cat 6A 升級點數不可超過新拉線點數（" + maxPoints + " 點）");
+          }
+          return;
+        }
+        state.cat6a_upgrade = nextVal;
+        recalculate();
+        return;
+      }
+
+      if (key === "wifi_setup") {
+        const minWifi = state.buy_router > 0 ? Math.max(1, state.buy_router) : 0;
+        const nextVal = Math.max(0, (state.wifi_setup || 0) + delta);
+        if (nextVal < minWifi) {
+          showToast("委託代購 Router 必須同步進行 Wi-Fi 設定（最少 " + minWifi + " 部）");
+          state.wifi_setup = minWifi;
+          recalculate();
+          return;
+        }
+        state.wifi_setup = nextVal;
+        recalculate();
+        return;
+      }
+
+      const nextVal = Math.max(0, (state[key] || 0) + delta);
+      state[key] = nextVal;
+
+      if (key === "buy_router" && state.buy_router > 0 && state.wifi_setup < 1) {
+        state.wifi_setup = 1;
+        showToast("已同步加入「路由器 / Mesh Wi-Fi 設定」（最少 1 部）");
+      }
+
+      const maxCable = getUpgradeableCablePointsTotal();
+      if (state.cat6a_upgrade > maxCable) {
+        state.cat6a_upgrade = maxCable;
+      }
+
+      recalculate();
+    }
+
+    function recalculate() {
+      const minWifi = state.buy_router > 0 ? Math.max(1, state.buy_router) : 0;
+      if (state.wifi_setup < minWifi) {
+        state.wifi_setup = minWifi;
+      }
+
+      Object.keys(state).forEach((k) => {
+        const el = document.getElementById("qty-" + k);
+        if (el) el.textContent = state[k];
+      });
+
+      const upgradeablePoints = getUpgradeableCablePointsTotal();
+      const installCount = getInstallWorkCount();
+      const checkCount = state.network_check;
+
+      const cat6aHint = document.getElementById("cat6a-limit-hint");
+      const btnIncCat6a = document.getElementById("btn-inc-cat6a");
+      const btnDecCat6a = document.getElementById("btn-dec-cat6a");
+
+      if (upgradeablePoints === 0) {
+        if (state.phone_convert > 0) {
+          cat6aHint.textContent = "注意：不可改動的舊線維持原線規格，不可以升級做 Cat 6 或 Cat 6A（上限：0 點）";
+        } else {
+          cat6aHint.textContent = "請先選擇上方 Cat 6 暗喉／明線拉線點數才可加購 Cat 6A 升級（上限：0 點）";
+        }
+        btnIncCat6a.disabled = true;
+      } else {
+        cat6aHint.textContent = "已選可升級拉線點數：" + upgradeablePoints + " 點（Cat 6A 升級上限：" + upgradeablePoints + " 點；不可改動舊線不可升級）";
+        btnIncCat6a.disabled = state.cat6a_upgrade >= upgradeablePoints;
+      }
+      btnDecCat6a.disabled = state.cat6a_upgrade <= 0;
+
+      const wifiHint = document.getElementById("wifi-sync-hint");
+      const btnDecWifi = document.getElementById("btn-dec-wifi");
+      if (state.buy_router > 0) {
+        wifiHint.textContent = "已選代購 Router " + state.buy_router + " 次，必須同步進行 Wi-Fi 設定（最少 1 部）";
+        btnDecWifi.disabled = state.wifi_setup <= minWifi;
+      } else {
+        wifiHint.textContent = "";
+        btnDecWifi.disabled = state.wifi_setup <= 0;
+      }
+
+      const dispatchCheckbox = document.getElementById("standalone_dispatch");
+      const dispatchBox = document.getElementById("dispatch-box");
+      const dispatchLabel = document.getElementById("dispatch-label");
+
+      const onlyCheckSelected = checkCount > 0 && installCount === 0;
+      if (onlyCheckSelected) {
+        dispatchCheckbox.checked = false;
+        dispatchCheckbox.disabled = true;
+        dispatchBox.classList.add("locked");
+        dispatchLabel.textContent = "單獨安排基本出車費（已包含於上網檢查費內，免重複收費）";
+      } else {
+        dispatchCheckbox.disabled = false;
+        dispatchBox.classList.remove("locked");
+        dispatchLabel.textContent = "單獨安排基本出車費（HK$600）";
+      }
+
+      const lines = [];
+      let subtotal = 0;
+      let selectedItemTypes = 0;
+
+      if (checkCount > 0) {
+        selectedItemTypes++;
+        const amt = checkCount * 600;
+        subtotal += amt;
+        lines.push({
+          label: "上網檢查及維修故障檢查費 × " + checkCount + "（額外材料另計）",
+          amount: amt,
+          isDiscount: false
+        });
+      }
+
+      if (state.fiber_pull > 0) {
+        selectedItemTypes++;
+        const amt = state.fiber_pull * 1500;
+        subtotal += amt;
+        lines.push({
+          label: "光纖入屋尋喉及預拉引線 × " + state.fiber_pull + "（失敗仍收 HK$600 出車費）",
+          amount: amt,
+          isDiscount: false
+        });
+      }
+
+      if (state.fiber_move > 0) {
+        selectedItemTypes++;
+        const amt = state.fiber_move * 1000;
+        subtotal += amt;
+        lines.push({
+          label: "室內光纖移位 × " + state.fiber_move + "（需現場視察再決定，移位費 HK$1,000/宗）",
+          amount: amt,
+          isDiscount: false
+        });
+      }
+
+      if (state.cat6_concealed > 0) {
+        selectedItemTypes++;
+        const amt = calcTiered(state.cat6_concealed, 1000, 700);
+        subtotal += amt;
+        lines.push({
+          label: "Cat 6 入牆暗喉拉線 × " + state.cat6_concealed + " 點",
+          amount: amt,
+          isDiscount: false
+        });
+      }
+
+      if (state.cat6_exposed > 0) {
+        selectedItemTypes++;
+        const amt = calcTiered(state.cat6_exposed, 800, 600);
+        subtotal += amt;
+        lines.push({
+          label: "Cat 6 室內明線鋪設 × " + state.cat6_exposed + " 點",
+          amount: amt,
+          isDiscount: false
+        });
+      }
+
+      if (state.phone_convert > 0) {
+        selectedItemTypes++;
+        const amt = state.phone_convert * 1000;
+        subtotal += amt;
+        lines.push({
+          label: "舊電話線改裝網絡線 × " + state.phone_convert + " 點（無法抽換時只要線路正常可改裝面板；不可升級 Cat 6/6A）",
+          amount: amt,
+          isDiscount: false
+        });
+      }
+
+      if (state.cat6a_upgrade > 0) {
+        selectedItemTypes++;
+        const amt = state.cat6a_upgrade * 200;
+        subtotal += amt;
+        lines.push({
+          label: "升級 Cat 6A 頂級萬兆線材 × " + state.cat6a_upgrade + " 點（須獨立空喉及現場環境為準）",
+          amount: amt,
+          isDiscount: false
+        });
+      }
+
+      if (state.rj45_faceplate > 0) {
+        selectedItemTypes++;
+        const amt = calcTiered(state.rj45_faceplate, 600, 200);
+        subtotal += amt;
+        lines.push({
+          label: "網絡面板 / RJ45 水晶頭製作及測試 × " + state.rj45_faceplate + " 個",
+          amount: amt,
+          isDiscount: false
+        });
+      }
+
+      if (state.wifi_setup > 0) {
+        selectedItemTypes++;
+        const amt = calcTiered(state.wifi_setup, 600, 100);
+        subtotal += amt;
+        lines.push({
+          label: "路由器 / Mesh Wi-Fi 設定及全屋測速優化 × " + state.wifi_setup + " 部",
+          amount: amt,
+          isDiscount: false
+        });
+      }
+
+      if (state.buy_router > 0) {
+        selectedItemTypes++;
+        const amt = state.buy_router * 300;
+        subtotal += amt;
+        lines.push({
+          label: "代購 Router 服務費 × " + state.buy_router + " 次（須同步設定 Wi-Fi；設備實報實銷並預先付清全數）",
+          amount: amt,
+          isDiscount: false
+        });
+      }
+
+      const district = document.getElementById("district").value;
+      if (district === "remote_walkup" && (installCount > 0 || checkCount > 0 || dispatchCheckbox.checked)) {
+        subtotal += 300;
+        lines.push({
+          label: "偏遠地區／無電梯唐樓／村屋附加費",
+          amount: 300,
+          isDiscount: false
+        });
+      }
+
+      if (installCount > 0) {
+        subtotal += 300;
+        lines.push({
+          label: "配合安裝工程基本出車費（HK$600 減 HK$300 優惠）",
+          amount: 300,
+          isDiscount: false
+        });
+
+        if (district === "mos") {
+          subtotal = Math.max(0, subtotal - 200);
+          lines.push({
+            label: "馬鞍山區街坊優惠",
+            amount: -200,
+            isDiscount: true
+          });
+        }
+      } else if (dispatchCheckbox.checked) {
+        selectedItemTypes++;
+        subtotal += 600;
+        lines.push({
+          label: "單獨基本出車費",
+          amount: 600,
+          isDiscount: false
+        });
+      }
+
+      const districtEl = document.getElementById("district");
+      const districtText = districtEl.options[districtEl.selectedIndex].text;
+      const unitType = document.getElementById("unitType").value;
+      const address = document.getElementById("address").value.trim() || "未填寫";
+      const isp = document.getElementById("isp").value.trim() || "未填寫";
+      const todayStr = new Date().toISOString().slice(0, 10);
+
+      document.getElementById("contract-meta").innerHTML =
+        "<div><strong>承辦單位：</strong>王師傅網絡工程（6392 8881）</div>" +
+        "<div><strong>報價日期：</strong>" + escapeHtml(todayStr) + "</div>" +
+        "<div><strong>施工地區：</strong>" + escapeHtml(districtText) + "</div>" +
+        "<div><strong>單位類型：</strong>" + escapeHtml(unitType) + "</div>" +
+        "<div><strong>現有寬頻商：</strong>" + escapeHtml(isp) + "</div>" +
+        "<div><strong>施工地址：</strong>" + escapeHtml(address) + "</div>";
+
+      const summaryEl = document.getElementById("summary-lines");
+      const formattedTotal = "HK$" + subtotal.toLocaleString();
+
+      if (lines.length === 0) {
+        summaryEl.innerHTML =
+          '<tr><td>—</td><td>尚未選擇任何工程或檢查項目</td><td>HK$0</td></tr>' +
+          '<tr class="total-row"><td colspan="2">預算總額</td><td>HK$0</td></tr>';
+      } else {
+        const rowsHtml = lines
+          .map((l, idx) => {
+            const sign = l.amount < 0 ? "-HK$" + Math.abs(l.amount).toLocaleString() : "HK$" + l.amount.toLocaleString();
+            return (
+              '<tr class="' + (l.isDiscount ? "discount-row" : "") + '">' +
+              "<td>" + (idx + 1) + "</td>" +
+              "<td>" + escapeHtml(l.label) + "</td>" +
+              "<td>" + sign + "</td>" +
+              "</tr>"
+            );
+          })
+          .join("");
+        summaryEl.innerHTML =
+          rowsHtml +
+          '<tr class="total-row"><td colspan="2">預算總額</td><td>' + escapeHtml(formattedTotal) + "</td></tr>";
+      }
+
+      document.getElementById("bar-total").textContent = formattedTotal;
+      document.getElementById("bar-count").textContent = "已選 " + selectedItemTypes + " 項工程・預算總額";
+
+      const depositEl = document.getElementById("deposit-info");
+      if (installCount > 0 && subtotal > 0) {
+        const deposit = Math.round(subtotal * 0.5);
+        depositEl.style.display = "block";
+        depositEl.textContent = "安裝工程需付 50% 訂金：約 HK$" + deposit.toLocaleString() + "（餘額於完工後支付）";
+      } else {
+        depositEl.style.display = "none";
+      }
+
+      window.__latestQuote = {
+        lines,
+        total: subtotal,
+        installCount,
+        checkCount
+      };
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function buildWhatsAppText() {
+      const districtEl = document.getElementById("district");
+      const districtText = districtEl.options[districtEl.selectedIndex].text;
+      const unitType = document.getElementById("unitType").value;
+      const address = document.getElementById("address").value.trim();
+      const isp = document.getElementById("isp").value.trim();
+      const q = window.__latestQuote || { lines: [], total: 0, installCount: 0 };
+
+      let text = "你好王師傅，我想查詢及預約住宅網絡工程：\n\n";
+      text += "【基本資料】\n";
+      text += "• 地區：" + districtText + "\n";
+      text += "• 單位類型：" + unitType + "\n";
+      if (address) text += "• 地址：" + address + "\n";
+      if (isp) text += "• 現有寬頻商：" + isp + "\n";
+
+      text += "\n【預算項目明細】\n";
+      if (q.lines.length === 0) {
+        text += "• （尚未選擇特定項目，請王師傅協助建議）\n";
+      } else {
+        q.lines.forEach((l) => {
+          const amtText = l.amount < 0 ? "-HK$" + Math.abs(l.amount).toLocaleString() : "HK$" + l.amount.toLocaleString();
+          text += "• " + l.label + "：" + amtText + "\n";
+        });
+      }
+
+      text += "\n預算總額：HK$" + q.total.toLocaleString() + "\n";
+      if (q.installCount > 0 && q.total > 0) {
+        text += "（安裝工程 50% 訂金參考：約 HK$" + Math.round(q.total * 0.5).toLocaleString() + "）\n";
+      }
+
+      text += "\n【條款確認】\n";
+      text += "- 基本出車費 HK$600（安裝減 HK$300）；如因環境、喉管阻塞或結構未能成功，基本出車費最少仍收 HK$600。\n";
+      text += "- 光纖入屋尋喉及預拉引線 / 室內光纖移位（需現場視察再決定，移位費 HK$1,000）：未能成功仍收 HK$600 出車費。\n";
+      text += "- 舊電話線改裝網絡線：無法改動抽換時只要原有線路正常亦可改裝為網線供上網／Wi-Fi 使用，但不可改動的線不可以升級做 Cat 6 或 Cat 6A。\n";
+      text += "- 升級 Cat 6A 須為獨立空喉（無其他線材）及以現場實際環境為準。\n";
+      text += "- 上網檢查如需額外材料按師傅現場材料另計。\n";
+      text += "- 委託代購 Router 必須同步進行 Wi-Fi 設定（設定費另計）；代購服務費 HK$300，設備實報實銷並須於代購前預先付清全數。";
+
+      return text;
+    }
+
+    function sendWhatsApp() {
+      const msg = buildWhatsAppText();
+      const url = "https://wa.me/85263928881?text=" + encodeURIComponent(msg);
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    recalculate();
+  </script>
+</body>
+</html>
